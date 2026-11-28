@@ -48,7 +48,7 @@ athar/
     ├── logo-mark.png       Logo emblem (header & footer)
     ├── favicon.png
     ├── apple-touch-icon.png
-    └── images/             Placeholder illustrations (one SVG per experience)
+    └── images/             Original illustrations (one SVG per experience)
 ```
 
 There is **no build step**, no server code and no API keys.
@@ -157,8 +157,8 @@ All listing content is in **`data.js`**. Each experience looks like this:
 - **Fonts:** Cormorant Garamond, Inter, Amiri and IBM Plex Sans Arabic via Google Fonts
   (SIL Open Font License). If they fail to load, the site falls back to system fonts.
 - **Logo:** supplied by the Athar team.
-- **Experience images:** original placeholder illustrations made for this project (SVG, labelled
-  "Illustration · Placeholder"). They can be freely replaced with your own licensed photos.
+- **Experience images:** original SVG illustrations made for this project. They can be replaced
+  with your own licensed photos at any time.
 - **Icons:** simple inline SVG line icons written for this project.
 - No JavaScript libraries, trackers, analytics, cookies or third-party APIs.
 

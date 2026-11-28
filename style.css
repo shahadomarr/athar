@@ -278,7 +278,6 @@ html[lang="ar"] .eyebrow { letter-spacing: 0; font-size: .9rem; }
 .media.cat-crafts { background-color: #E3C9AE; }
 .media.cat-food { background-color: #E8D2B4; }
 .media.cat-heritage { background-color: #DCC7AE; }
-.img-tag { position: absolute; z-index: 2; inset-inline-start: 12px; bottom: 12px; background: rgba(36, 36, 36, .6); color: #fff; font-size: .72rem; padding: .2rem .6rem; border-radius: 999px; }
 
 /* ---------- 10. Category cards ---------- */
 .cat-grid { display: grid; gap: 1rem; }

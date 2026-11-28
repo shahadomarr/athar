@@ -23,7 +23,7 @@
       navBook: "Book Demo", ctaTryDemo: "Try a Demo Booking",
       footerProject: "BUS200 University Entrepreneurship Project · KFUPM",
       footerConcept: "Concept MVP — Not a Commercial Service",
-      footerSmall: "All experiences, hosts and prices are illustrative. Images are placeholder illustrations.",
+      footerSmall: "All experiences, hosts and prices are illustrative.",
       langSwitch: "Switch language to Arabic", menuOpen: "Open menu", menuClose: "Close menu",
 
       heroEyebrow: "Saudi cultural micro-experiences",
@@ -84,7 +84,7 @@
       demoAvail: "Demo availability", demoAvailSub: "Pick a date to start a simulated booking.",
       bookThis: "Book Demo Experience", bookNow: "Book Demo",
       listingNote: "This is a fictional demonstration listing. Hosts, locations and prices are illustrative and do not represent real businesses, certifications or endorsements.",
-      imgNote: "Placeholder illustration",
+      imgNote: "illustration",
       notFound: "Experience not found", notFoundText: "This listing may have been removed from the demo.",
 
       bookTitle: "Demo Booking", bookSub: "A simulated reservation. No payment details are requested.",
@@ -189,7 +189,7 @@
       navBook: "احجز تجريبياً", ctaTryDemo: "جرّب حجزاً تجريبياً",
       footerProject: "مشروع ريادة الأعمال الجامعي BUS200 · جامعة الملك فهد للبترول والمعادن",
       footerConcept: "نموذج أولي لفكرة — ليس خدمة تجارية",
-      footerSmall: "جميع التجارب والمضيفين والأسعار توضيحية. الصور رسومات مؤقتة.",
+      footerSmall: "جميع التجارب والمضيفين والأسعار توضيحية.",
       langSwitch: "التبديل إلى الإنجليزية", menuOpen: "فتح القائمة", menuClose: "إغلاق القائمة",
 
       heroEyebrow: "تجارب ثقافية سعودية قصيرة",
@@ -250,7 +250,7 @@
       demoAvail: "المواعيد التجريبية", demoAvailSub: "اختر تاريخاً لبدء حجز تجريبي.",
       bookThis: "احجز التجربة تجريبياً", bookNow: "احجز تجريبياً",
       listingNote: "هذه تجربة خيالية لأغراض العرض. المضيفون والمواقع والأسعار توضيحية ولا تمثّل أعمالاً أو شهادات أو اعتمادات حقيقية.",
-      imgNote: "رسم توضيحي مؤقت",
+      imgNote: "رسم توضيحي",
       notFound: "التجربة غير موجودة", notFoundText: "ربما أُزيلت هذه التجربة من العرض.",
 
       bookTitle: "حجز تجريبي", bookSub: "حجز محاكى. لا نطلب أي بيانات دفع.",
@@ -755,7 +755,7 @@
       </div>
       <div class="container detail-grid">
         <div class="detail-main">
-          <div class="detail-media">${img(exp, "", true)}${favButton(exp)}<span class="img-tag">${esc(t("imgNote"))}</span></div>
+          <div class="detail-media">${img(exp, "", true)}${favButton(exp)}</div>
           <div class="detail-head">
             <div class="chips"><span class="chip">${esc(L(DATA.categories[exp.category]))}</span><span class="chip chip-soft">${esc(t("illustrative"))}</span></div>
             <h1>${esc(L(exp.title))}</h1>
@@ -1599,7 +1599,7 @@
       if (state.filters.saved && document.getElementById("results")) renderResults();
     });
 
-    // Image fallback: if an image fails, show the styled placeholder behind it
+    // Image fallback: if an image fails, show the styled pattern behind it
     document.addEventListener("error", (e) => {
       const el = e.target;
       if (el && el.tagName === "IMG" && el.parentElement && el.parentElement.classList.contains("media")) {
