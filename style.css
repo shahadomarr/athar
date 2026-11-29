@@ -2976,9 +2976,10 @@ html[lang="ar"] .quote {
   align-items: center;
 }
 .footer-mark {
-  width: 48px;
+  width: 140px;
   height: auto;
-  mix-blend-mode: multiply;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 .footer-name {
   font-family: "Cormorant Garamond", Georgia, serif;
