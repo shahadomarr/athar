@@ -58,8 +58,8 @@ window.ATHAR_DATA = {
         name: { en: "Umm Saad", ar: "أم سعد" },
         role: { en: "Al-Sadu weaver", ar: "نسّاجة سدو" },
         bio: {
-          en: "An illustrative host profile: a weaver who learned Al-Sadu from her mother and enjoys teaching beginners.",
-          ar: "ملف مضيفة توضيحي: نسّاجة تعلّمت السدو من والدتها وتستمتع بتعليم المبتدئين."
+          en: "A weaver who learned Al-Sadu from her mother and enjoys teaching beginners.",
+          ar: "نسّاجة تعلّمت السدو من والدتها وتستمتع بتعليم المبتدئين."
         }
       },
       language: { en: "Arabic, with English support", ar: "العربية مع دعم بالإنجليزية" }
@@ -99,8 +99,8 @@ window.ATHAR_DATA = {
         name: { en: "Noura", ar: "نورة" },
         role: { en: "Home chef", ar: "طاهية منزلية" },
         bio: {
-          en: "An illustrative host profile: a home chef who cooks family recipes for large gatherings.",
-          ar: "ملف مضيفة توضيحي: طاهية منزلية تطبخ وصفات العائلة للتجمعات الكبيرة."
+          en: "A home chef who cooks family recipes for large gatherings.",
+          ar: "طاهية منزلية تطبخ وصفات العائلة للتجمعات الكبيرة."
         }
       },
       language: { en: "Arabic and English", ar: "العربية والإنجليزية" }
@@ -140,8 +140,8 @@ window.ATHAR_DATA = {
         name: { en: "Abdulrahman", ar: "عبدالرحمن" },
         role: { en: "Heritage guide", ar: "مرشد تراثي" },
         bio: {
-          en: "An illustrative host profile: a guide who grew up near Al-Balad and loves its architecture.",
-          ar: "ملف مضيف توضيحي: مرشد نشأ بالقرب من البلد ويعشق عمارتها."
+          en: "A guide who grew up near Al-Balad and loves its architecture.",
+          ar: "مرشد نشأ بالقرب من البلد ويعشق عمارتها."
         }
       },
       language: { en: "Arabic and English", ar: "العربية والإنجليزية" }
@@ -181,8 +181,8 @@ window.ATHAR_DATA = {
         name: { en: "Abu Fahad", ar: "أبو فهد" },
         role: { en: "Coffee host", ar: "مضيف قهوة" },
         bio: {
-          en: "An illustrative host profile: a farm owner who welcomes guests with coffee every morning.",
-          ar: "ملف مضيف توضيحي: صاحب مزرعة يستقبل ضيوفه بالقهوة كل صباح."
+          en: "A farm owner who welcomes guests with coffee every morning.",
+          ar: "صاحب مزرعة يستقبل ضيوفه بالقهوة كل صباح."
         }
       },
       language: { en: "Arabic, with English support", ar: "العربية مع دعم بالإنجليزية" }
@@ -222,8 +222,8 @@ window.ATHAR_DATA = {
         name: { en: "Faisal", ar: "فيصل" },
         role: { en: "Ceramic artisan", ar: "حِرَفي فخّار" },
         bio: {
-          en: "An illustrative host profile: a potter inspired by the shapes of everyday regional vessels.",
-          ar: "ملف مضيف توضيحي: خزّاف مستلهم من أشكال الأواني اليومية في المنطقة."
+          en: "A potter inspired by the shapes of everyday regional vessels.",
+          ar: "خزّاف مستلهم من أشكال الأواني اليومية في المنطقة."
         }
       },
       language: { en: "Arabic and English", ar: "العربية والإنجليزية" }
@@ -263,8 +263,8 @@ window.ATHAR_DATA = {
         name: { en: "Reem", ar: "ريم" },
         role: { en: "Calligraphy instructor", ar: "معلّمة خط" },
         bio: {
-          en: "An illustrative host profile: a calligrapher who teaches beginners of all ages.",
-          ar: "ملف مضيفة توضيحي: خطّاطة تعلّم المبتدئين من جميع الأعمار."
+          en: "A calligrapher who teaches beginners of all ages.",
+          ar: "خطّاطة تعلّم المبتدئين من جميع الأعمار."
         }
       },
       language: { en: "Arabic and English", ar: "العربية والإنجليزية" }
@@ -304,8 +304,8 @@ window.ATHAR_DATA = {
         name: { en: "Fatimah", ar: "فاطمة" },
         role: { en: "Al-Qatt artist", ar: "فنانة قط عسيري" },
         bio: {
-          en: "An illustrative host profile: an artist who decorates homes in her village.",
-          ar: "ملف مضيفة توضيحي: فنانة تزيّن البيوت في قريتها."
+          en: "An artist who decorates homes in her village.",
+          ar: "فنانة تزيّن البيوت في قريتها."
         }
       },
       language: { en: "Arabic", ar: "العربية" }
@@ -345,8 +345,8 @@ window.ATHAR_DATA = {
         name: { en: "Hessa", ar: "حصة" },
         role: { en: "Embroidery artisan", ar: "حِرَفية تطريز" },
         bio: {
-          en: "An illustrative host profile: an embroiderer who restores and recreates traditional patterns.",
-          ar: "ملف مضيفة توضيحي: مطرّزة تُرمّم الزخارف التقليدية وتعيد إنتاجها."
+          en: "An embroiderer who restores and recreates traditional patterns.",
+          ar: "مطرّزة تُرمّم الزخارف التقليدية وتعيد إنتاجها."
         }
       },
       language: { en: "Arabic and English", ar: "العربية والإنجليزية" }
@@ -386,8 +386,8 @@ window.ATHAR_DATA = {
         name: { en: "Abu Khalid", ar: "أبو خالد" },
         role: { en: "Storyteller and guide", ar: "راوٍ ومرشد" },
         bio: {
-          en: "An illustrative host profile: a storyteller who collects tales from elders in his neighbourhood.",
-          ar: "ملف مضيف توضيحي: راوٍ يجمع الحكايات من كبار السن في حيّه."
+          en: "A storyteller who collects tales from elders in his neighbourhood.",
+          ar: "راوٍ يجمع الحكايات من كبار السن في حيّه."
         }
       },
       language: { en: "Arabic, with English support", ar: "العربية مع دعم بالإنجليزية" }

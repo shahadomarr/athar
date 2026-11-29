@@ -22,17 +22,18 @@ payments or personal data are collected. Everything runs in the visitor's browse
 
 | Area | What works |
 |---|---|
-| Home | Hero, "Try a Demo Booking" call-to-action, 3 categories, "Why Athar", featured experiences, 6-step journey, recently viewed |
+| Home | Hero, "Book an Experience" call-to-action, 3 categories, "Why Athar", featured experiences, 6-step journey, recently viewed |
 | Explore | 9 demo experiences, live search, filters (city, category, price, duration), sorting, "Saved only" toggle |
 | Experience details | Image, location, duration, group size, language, price, description, what you'll learn, what's included, host profile, demo dates |
-| Demo booking | Experience → Date & time → Participants → Review → Confirm → Success screen with a random booking reference (e.g. `ATH-7KQ2MX`) |
-| My Demo Bookings | Simulated bookings saved in the browser (localStorage), view or remove them |
+| Booking | Experience → Date & time → Participants → Review → Confirm → Success screen with a random booking reference (e.g. `ATH-7KQ2MX`) |
+| My Bookings | Bookings saved in the browser (localStorage), view or remove them |
 | How It Works | Interactive 4-step stepper with a phone mock-up |
-| Become a Host | Host benefits, 15% commission calculator, pre-filled demo host form (nothing is submitted) |
-| About | Problem, mission, vision, differentiation, hypothetical planning figures, "real vs. planned" list |
+| Become a Host | Host benefits, 15% commission calculator, pre-filled host form (nothing is sent anywhere) |
+| About | Problem, mission, vision, differentiation, hypothetical planning figures |
 | Extras | Full English / Arabic (RTL) toggle, favorites, toasts, mobile bottom navigation, animations that respect "reduce motion" |
 
-Clear disclaimers appear in the top bar, on listings, during booking and in the footer.
+A single "About this project" note at the bottom of the home page explains that Athar is a
+BUS200 concept, that listings are illustrative, and that no real bookings or payments are made.
 
 ## 3. Project structure
 

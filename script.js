@@ -1,7 +1,7 @@
 /* =========================================================
-   ATHAR — University MVP Demo (KFUPM BUS200)
+   ATHAR — KFUPM BUS200 entrepreneurship project
    Vanilla JS single-page app. No backend, no payments,
-   no personal data. Demo state lives in localStorage only.
+   no personal data. Bookings live in localStorage only.
    ========================================================= */
 (function () {
   "use strict";
@@ -15,29 +15,26 @@
   const I18N = {
     en: {
       skip: "Skip to content",
-      demoBar: "University MVP Demo · KFUPM BUS200 · No real bookings or payments",
       tagline: "Authentic Saudi culture, experienced in just a few hours.",
       navHome: "Home", navExplore: "Explore Experiences", navExploreShort: "Explore",
       navHow: "How It Works", navHost: "Become a Host", navHostShort: "Host",
-      navAbout: "About Athar", navBookings: "My Demo Bookings", navMyBookings: "Bookings",
-      navBook: "Book Demo", ctaTryDemo: "Try a Demo Booking",
+      navAbout: "About Athar", navBookings: "My Bookings", navMyBookings: "Bookings",
+      navBook: "Book", ctaTryDemo: "Book an Experience",
       footerProject: "BUS200 University Entrepreneurship Project · KFUPM",
-      footerConcept: "Concept MVP — Not a Commercial Service",
-      footerSmall: "All experiences, hosts and prices are illustrative.",
       langSwitch: "Switch language to Arabic", menuOpen: "Open menu", menuClose: "Close menu",
 
       heroEyebrow: "Saudi cultural micro-experiences",
       heroTitle: "Authentic Saudi culture, experienced in just a few hours.",
       heroSub: "Discover hands-on cultural experiences hosted by local artisans, home chefs, and heritage guides across Saudi Arabia.",
       heroExplore: "Explore Experiences", heroHow: "How It Works",
-      heroDemoTitle: "New here? Try the 60-second demo",
-      heroDemoText: "Pick an experience, choose a date, and confirm a simulated booking.",
+      heroDemoTitle: "New here? Book in under a minute",
+      heroDemoText: "Pick an experience, choose a date, and confirm your booking.",
       heroStat1: "2–4 hours", heroStat1b: "per experience",
-      heroStat2: "5 cities", heroStat2b: "in the demo",
-      heroStat3: "9 listings", heroStat3b: "illustrative",
+      heroStat2: "5 cities", heroStat2b: "across Saudi Arabia",
+      heroStat3: "9", heroStat3b: "experiences to explore",
       categoriesTitle: "Three ways to experience Saudi culture",
       categoriesSub: "Short, hands-on sessions with people who live the tradition.",
-      catCount: (n) => `${n} demo experience${n === 1 ? "" : "s"}`,
+      catCount: (n) => `${n} experience${n === 1 ? "" : "s"}`,
       catDesc: {
         crafts: "Al-Sadu weaving, pottery, calligraphy, embroidery and Asiri art.",
         food: "Cook Najdi dishes with home chefs and brew Saudi coffee in a dallah.",
@@ -50,17 +47,19 @@
         ["clock", "Short 2–4-Hour Activities", "Fits between other plans. No need to give up a full day."],
         ["shield", "Trusted Local Hosts", "Host verification and quality standards are planned features of the platform."]
       ],
-      featuredTitle: "Featured demo experiences", featuredLink: "See all experiences",
+      featuredTitle: "Featured experiences", featuredLink: "See all experiences",
       journeyTitle: "The booking journey, in six steps",
-      journey: ["Explore", "Select experience", "Choose date", "Select guests", "Review", "Confirm demo"],
-      journeyCta: "Start the demo",
+      journey: ["Explore", "Select experience", "Choose date", "Select guests", "Review", "Confirm"],
+      journeyCta: "Start booking",
       hostTeaserTitle: "Share Your Craft. Preserve Your Heritage.",
       hostTeaserText: "Athar aims to give Saudi artisans, home chefs and guides a simple way to reach domestic and international travelers.",
       hostTeaserCta: "Become a Host",
       recentTitle: "Recently viewed",
+      projectNoteTitle: "About this project",
+      projectNote: "Athar is a startup concept developed for the KFUPM BUS200 entrepreneurship course. The experiences, hosts and prices shown are illustrative, and bookings on this site are not real reservations. No payment is ever requested.",
 
       exploreTitle: "Explore Experiences",
-      exploreSub: "Nine illustrative listings across five Saudi destinations. Filter, compare and open any experience.",
+      exploreSub: "Nine experiences across five Saudi destinations. Filter, compare and open any experience.",
       searchLabel: "Search experiences", searchPh: "Search coffee, weaving, Jeddah…",
       filterCity: "City", filterCategory: "Category", filterPrice: "Price", filterDuration: "Duration", sortLabel: "Sort",
       all: "All", allCities: "All cities", allCategories: "All categories",
@@ -75,56 +74,52 @@
       perPerson: "per person", from: "",
       viewDetails: "View Details", hostedBy: "Hosted by", nextAvail: "Next:",
       save: "Save", saved: "Saved", savedToast: "Saved to your favorites", removedToast: "Removed from favorites",
-      illustrative: "Illustrative listing",
-
+      
       back: "Back", backToExplore: "Back to experiences",
       duration: "Duration", groupSize: "Group size", upTo: (n) => `Up to ${n} guests`, language: "Language", price: "Price",
       aboutExp: "About this experience", whatLearn: "What you'll learn", whatIncluded: "What's included",
-      meetHost: "Meet your host", hostNote: "Illustrative host profile for demonstration.",
-      demoAvail: "Demo availability", demoAvailSub: "Pick a date to start a simulated booking.",
-      bookThis: "Book Demo Experience", bookNow: "Book Demo",
-      listingNote: "This is a fictional demonstration listing. Hosts, locations and prices are illustrative and do not represent real businesses, certifications or endorsements.",
+      meetHost: "Meet your host",
+      demoAvail: "Availability", demoAvailSub: "Pick a date to start your booking.",
+      bookThis: "Book This Experience", bookNow: "Book Now",
       imgNote: "illustration",
-      notFound: "Experience not found", notFoundText: "This listing may have been removed from the demo.",
+      notFound: "Experience not found", notFoundText: "This experience may no longer be available.",
 
-      bookTitle: "Demo Booking", bookSub: "A simulated reservation. No payment details are requested.",
+      bookTitle: "Book an Experience", bookSub: "Choose your date, time and group size.",
       steps: ["Experience", "Date & time", "Guests", "Review", "Confirmed"],
       step1Title: "Choose an experience", step2Title: "Choose a date and time",
-      step3Title: "How many participants?", step4Title: "Review your demo booking",
+      step3Title: "How many participants?", step4Title: "Review your booking",
       change: "Change", select: "Select", selected: "Selected",
       date: "Date", time: "Time", participants: "Participants", participantsHint: (n) => `Maximum group size: ${n}`,
       pricePer: "Price per person", total: "Estimated total",
-      continue: "Continue", confirmDemo: "Confirm Demo Booking",
+      continue: "Continue", confirmDemo: "Confirm Booking",
       chooseDateFirst: "Select a date to see start times.",
-      commissionNote: "Prices are proposed demo prices. Athar's planned 15% commission is charged to hosts on completed bookings, so it is not added to your total.",
-      demoDisclaimer: "This is a university MVP demonstration. No actual reservation or payment has been made.",
-      successTitle: "Your Athar demo booking is confirmed!",
-      successSub: "Here is your simulated booking summary.",
-      reference: "Demo booking reference",
-      exploreMore: "Explore More Experiences", viewBooking: "View Demo Booking",
+      commissionNote: "Athar's 15% commission is paid by hosts, so it is not added to your total.",
+      successTitle: "Your Athar booking is confirmed!",
+      successSub: "Here is your booking summary.",
+      reference: "Booking reference",
+      exploreMore: "Explore More Experiences", viewBooking: "View Booking",
       guestsN: (n) => `${n} participant${n === 1 ? "" : "s"}`,
       decrease: "Decrease participants", increase: "Increase participants",
 
-      bookingsTitle: "My Demo Bookings",
-      bookingsSub: "Simulated bookings saved only in this browser. Nothing was sent anywhere.",
-      noBookings: "You have no demo bookings yet.", noBookingsCta: "Try a Demo Booking",
-      removeBooking: "Remove", clearAll: "Clear all demo bookings",
-      removedBooking: "Demo booking removed", clearedBookings: "All demo bookings cleared",
-      bookingNotFound: "Demo booking not found", bookingNotFoundText: "It may have been removed from this browser.",
+      bookingsTitle: "My Bookings",
+      bookingsSub: "Your bookings, saved on this device.",
+      noBookings: "You have no bookings yet.", noBookingsCta: "Book an Experience",
+      removeBooking: "Remove", clearAll: "Clear all bookings",
+      removedBooking: "Booking removed", clearedBookings: "All bookings cleared",
+      bookingNotFound: "Booking not found", bookingNotFoundText: "It may have been removed from this device.",
       bookedOn: "Created",
-      statusDemo: "Demo · Not a real reservation",
+      statusDemo: "Confirmed",
 
       howTitle: "How It Works",
       howSub: "From discovery to a meaningful cultural moment, in four simple steps.",
       how: [
         ["search", "Discover", "Browse Saudi cultural experiences by city, category, price and duration.", "Filters and search help travelers quickly find crafts, food and heritage walks that fit their trip."],
         ["calendar", "Choose", "Select an activity, date and time that fit your plans.", "Each listing shows what you'll learn, what's included, group size and upcoming availability."],
-        ["check", "Book", "Complete a simulated reservation in under a minute.", "Pick your participants, review the total and confirm. In this MVP, no payment is taken."],
+        ["check", "Book", "Complete your reservation in under a minute.", "Pick your participants, review the total and confirm."],
         ["heart", "Experience", "Meet a local host and enjoy Saudi culture first-hand.", "Spend 2–4 hours learning a craft, cooking a dish or walking a historic quarter."]
       ],
       howTry: "Try the journey now", howForHosts: "For hosts",
       howHostSteps: ["Create a listing", "Set dates and prices", "Welcome guests", "Get paid (minus 15% commission)"],
-      howNote: "Payments, host payouts and verification are planned features and are not implemented in this demo.",
 
       hostTitle: "Share Your Craft. Preserve Your Heritage.",
       hostSub: "Athar aims to help Saudi artisans, home chefs, cultural instructors and qualified heritage guides turn their knowledge into bookable experiences.",
@@ -143,16 +138,15 @@
       calcPrice: "Experience price per guest", calcGuests: "Guests per month",
       calcGross: "Guest payments", calcFee: "Athar commission (15%)", calcNet: "Host would receive",
       calcNote: "Hypothetical illustration only, not an earnings promise.",
-      formTitle: "Demo host application",
-      formSub: "This form is pre-filled with fictional sample data. Please do not enter real personal information.",
+      formTitle: "Host application",
       fName: "Host display name", fCity: "City", fCategory: "Experience category", fExpTitle: "Proposed experience title", fDesc: "Short description",
-      fNameVal: "Sample Host (Umm Ali)", fTitleVal: "Najdi Coffee & Dates Morning",
+      fNameVal: "Umm Ali", fTitleVal: "Najdi Coffee & Dates Morning",
       fDescVal: "A relaxed morning session where guests roast and brew Saudi coffee, taste local dates and learn majlis hospitality customs.",
-      fSubmit: "Create Demo Application", fReset: "Reset sample data",
+      fSubmit: "Create Application", fReset: "Reset form",
       fRequired: "Please fill in this field.",
-      hostSuccess: "Demo host application created. This is a prototype; no application has been submitted.",
+      hostSuccess: "Your host application has been created.",
       hostSuccessSub: "Here is how your listing could look on Athar:",
-      hostAgain: "Edit sample application",
+      hostAgain: "Edit application",
 
       aboutTitle: "About Athar",
       aboutSub: "A focused marketplace for authentic Saudi cultural micro-experiences.",
@@ -169,11 +163,7 @@
       planTitle: "Planning assumptions",
       planSub: "Hypothetical figures from the Athar Financial Brief. These are projections for a student project, not actual results.",
       plan: [["SAR 90", "Proposed average experience price"], ["15%", "Proposed host commission"], ["6,000", "Year 1 projected completed bookings"], ["SAR 81,000", "Year 1 projected commission revenue"], ["664", "Monthly bookings to operating break-even"], ["SAR 75,000", "Proposed funding ask"]],
-      statusTitle: "What's real in this demo?",
-      statusReal: "Working in this prototype", statusPlanned: "Planned, not implemented",
-      realList: ["Browsing, search, filters and sorting", "Experience detail pages", "Simulated booking flow with correct totals", "Favorites and demo bookings saved in your browser", "English / Arabic interface"],
-      plannedList: ["Real payments and reservations", "Host verification and onboarding", "Accounts, messaging and reviews", "Real host listings and photography"],
-      aboutCta: "Try the demo booking",
+      aboutCta: "Book an experience",
 
       toastLang: "Switched to English",
       hours: (h) => `${h} hour${h === 1 ? "" : "s"}`
@@ -181,29 +171,26 @@
 
     ar: {
       skip: "تخطَّ إلى المحتوى",
-      demoBar: "نموذج أولي جامعي · KFUPM BUS200 · لا حجوزات أو مدفوعات حقيقية",
       tagline: "ثقافة سعودية أصيلة، تعيشها في ساعات قليلة.",
       navHome: "الرئيسية", navExplore: "استكشف التجارب", navExploreShort: "استكشف",
       navHow: "كيف يعمل", navHost: "كن مضيفاً", navHostShort: "مضيف",
-      navAbout: "عن أثر", navBookings: "حجوزاتي التجريبية", navMyBookings: "حجوزاتي",
-      navBook: "احجز تجريبياً", ctaTryDemo: "جرّب حجزاً تجريبياً",
+      navAbout: "عن أثر", navBookings: "حجوزاتي", navMyBookings: "حجوزاتي",
+      navBook: "احجز", ctaTryDemo: "احجز تجربة",
       footerProject: "مشروع ريادة الأعمال الجامعي BUS200 · جامعة الملك فهد للبترول والمعادن",
-      footerConcept: "نموذج أولي لفكرة — ليس خدمة تجارية",
-      footerSmall: "جميع التجارب والمضيفين والأسعار توضيحية.",
       langSwitch: "التبديل إلى الإنجليزية", menuOpen: "فتح القائمة", menuClose: "إغلاق القائمة",
 
       heroEyebrow: "تجارب ثقافية سعودية قصيرة",
       heroTitle: "ثقافة سعودية أصيلة، تعيشها في ساعات قليلة.",
       heroSub: "اكتشف تجارب ثقافية عملية يستضيفها حِرَفيون وطهاة منزليون ومرشدو تراث في أنحاء المملكة.",
       heroExplore: "استكشف التجارب", heroHow: "كيف يعمل",
-      heroDemoTitle: "جديد هنا؟ جرّب العرض في ٦٠ ثانية",
-      heroDemoText: "اختر تجربة وحدّد موعداً وأكّد حجزاً تجريبياً.",
+      heroDemoTitle: "جديد هنا؟ احجز في أقل من دقيقة",
+      heroDemoText: "اختر تجربة وحدّد موعداً وأكّد حجزك.",
       heroStat1: "٢–٤ ساعات", heroStat1b: "لكل تجربة",
-      heroStat2: "٥ مدن", heroStat2b: "في العرض",
-      heroStat3: "٩ تجارب", heroStat3b: "توضيحية",
+      heroStat2: "٥ مدن", heroStat2b: "في أنحاء المملكة",
+      heroStat3: "٩", heroStat3b: "تجارب لتستكشفها",
       categoriesTitle: "ثلاث طرق لتعيش الثقافة السعودية",
       categoriesSub: "جلسات قصيرة وعملية مع أشخاص يعيشون التراث.",
-      catCount: (n) => `${fmtNum(n)} تجارب تجريبية`,
+      catCount: (n) => `${fmtNum(n)} تجارب`,
       catDesc: {
         crafts: "نسيج السدو والفخار والخط العربي والتطريز والقط العسيري.",
         food: "اطبخ أطباقاً نجدية مع طهاة منزليين وحضّر القهوة السعودية بالدلّة.",
@@ -216,17 +203,19 @@
         ["clock", "أنشطة قصيرة من ٢–٤ ساعات", "تناسب جدولك دون أن تخسر يوماً كاملاً."],
         ["shield", "مضيفون محليون موثوقون", "التحقق من المضيفين ومعايير الجودة ميزات مخطّطة للمنصة."]
       ],
-      featuredTitle: "تجارب تجريبية مميّزة", featuredLink: "عرض جميع التجارب",
+      featuredTitle: "تجارب مميّزة", featuredLink: "عرض جميع التجارب",
       journeyTitle: "رحلة الحجز في ست خطوات",
       journey: ["استكشف", "اختر التجربة", "حدّد الموعد", "عدد المشاركين", "راجع", "أكّد الحجز"],
-      journeyCta: "ابدأ العرض",
+      journeyCta: "ابدأ الحجز",
       hostTeaserTitle: "شارك حرفتك. احفظ تراثك.",
       hostTeaserText: "يسعى أثر لمنح الحِرَفيين والطهاة المنزليين والمرشدين السعوديين طريقة سهلة للوصول إلى المسافرين من الداخل والخارج.",
       hostTeaserCta: "كن مضيفاً",
       recentTitle: "شوهدت مؤخراً",
+      projectNoteTitle: "عن هذا المشروع",
+      projectNote: "أثر فكرة مشروع ناشئ طُوّرت ضمن مقرر ريادة الأعمال BUS200 في جامعة الملك فهد للبترول والمعادن. التجارب والمضيفون والأسعار المعروضة توضيحية، والحجوزات في هذا الموقع ليست حجوزات حقيقية، ولا يُطلب أي دفع.",
 
       exploreTitle: "استكشف التجارب",
-      exploreSub: "تسع تجارب توضيحية في خمس وجهات سعودية. صفِّ وقارن وافتح أي تجربة.",
+      exploreSub: "تسع تجارب في خمس وجهات سعودية. صفِّ وقارن وافتح أي تجربة.",
       searchLabel: "ابحث في التجارب", searchPh: "ابحث: قهوة، سدو، جدة…",
       filterCity: "المدينة", filterCategory: "الفئة", filterPrice: "السعر", filterDuration: "المدة", sortLabel: "الترتيب",
       all: "الكل", allCities: "كل المدن", allCategories: "كل الفئات",
@@ -241,56 +230,52 @@
       perPerson: "للشخص", from: "",
       viewDetails: "عرض التفاصيل", hostedBy: "يستضيفها", nextAvail: "الأقرب:",
       save: "حفظ", saved: "محفوظة", savedToast: "أُضيفت إلى المفضلة", removedToast: "أُزيلت من المفضلة",
-      illustrative: "تجربة توضيحية",
-
+      
       back: "رجوع", backToExplore: "العودة إلى التجارب",
       duration: "المدة", groupSize: "حجم المجموعة", upTo: (n) => `حتى ${fmtNum(n)} مشاركين`, language: "اللغة", price: "السعر",
       aboutExp: "عن هذه التجربة", whatLearn: "ماذا ستتعلّم", whatIncluded: "ماذا يشمل",
-      meetHost: "تعرّف على المضيف", hostNote: "ملف مضيف توضيحي لأغراض العرض.",
-      demoAvail: "المواعيد التجريبية", demoAvailSub: "اختر تاريخاً لبدء حجز تجريبي.",
-      bookThis: "احجز التجربة تجريبياً", bookNow: "احجز تجريبياً",
-      listingNote: "هذه تجربة خيالية لأغراض العرض. المضيفون والمواقع والأسعار توضيحية ولا تمثّل أعمالاً أو شهادات أو اعتمادات حقيقية.",
+      meetHost: "تعرّف على المضيف",
+      demoAvail: "المواعيد المتاحة", demoAvailSub: "اختر تاريخاً لبدء الحجز.",
+      bookThis: "احجز هذه التجربة", bookNow: "احجز الآن",
       imgNote: "رسم توضيحي",
-      notFound: "التجربة غير موجودة", notFoundText: "ربما أُزيلت هذه التجربة من العرض.",
+      notFound: "التجربة غير موجودة", notFoundText: "ربما لم تعد هذه التجربة متاحة.",
 
-      bookTitle: "حجز تجريبي", bookSub: "حجز محاكى. لا نطلب أي بيانات دفع.",
+      bookTitle: "احجز تجربة", bookSub: "اختر التاريخ والوقت وعدد المشاركين.",
       steps: ["التجربة", "الموعد", "المشاركون", "المراجعة", "تم التأكيد"],
       step1Title: "اختر تجربة", step2Title: "اختر التاريخ والوقت",
-      step3Title: "كم عدد المشاركين؟", step4Title: "راجع حجزك التجريبي",
+      step3Title: "كم عدد المشاركين؟", step4Title: "راجع حجزك",
       change: "تغيير", select: "اختيار", selected: "مختارة",
       date: "التاريخ", time: "الوقت", participants: "المشاركون", participantsHint: (n) => `الحد الأقصى للمجموعة: ${fmtNum(n)}`,
       pricePer: "السعر للشخص", total: "الإجمالي التقديري",
-      continue: "متابعة", confirmDemo: "تأكيد الحجز التجريبي",
+      continue: "متابعة", confirmDemo: "تأكيد الحجز",
       chooseDateFirst: "اختر تاريخاً لعرض أوقات البدء.",
-      commissionNote: "الأسعار مقترحة لأغراض العرض. عمولة أثر المخطّطة (١٥٪) تُحتسب على المضيف عند اكتمال الحجز، ولا تُضاف إلى إجماليك.",
-      demoDisclaimer: "هذا عرض لنموذج أولي جامعي. لم يتم إجراء أي حجز أو دفع فعلي.",
-      successTitle: "تم تأكيد حجزك التجريبي في أثر!",
-      successSub: "إليك ملخص الحجز المحاكى.",
-      reference: "رقم الحجز التجريبي",
-      exploreMore: "استكشف المزيد من التجارب", viewBooking: "عرض الحجز التجريبي",
+      commissionNote: "عمولة أثر (١٥٪) يدفعها المضيف، ولا تُضاف إلى إجماليك.",
+      successTitle: "تم تأكيد حجزك في أثر!",
+      successSub: "إليك ملخص الحجز.",
+      reference: "رقم الحجز",
+      exploreMore: "استكشف المزيد من التجارب", viewBooking: "عرض الحجز",
       guestsN: (n) => (n === 1 ? "مشارك واحد" : n === 2 ? "مشاركان" : `${fmtNum(n)} مشاركين`),
       decrease: "تقليل عدد المشاركين", increase: "زيادة عدد المشاركين",
 
-      bookingsTitle: "حجوزاتي التجريبية",
-      bookingsSub: "حجوزات محاكاة محفوظة في هذا المتصفح فقط. لم يُرسل أي شيء.",
-      noBookings: "لا توجد حجوزات تجريبية بعد.", noBookingsCta: "جرّب حجزاً تجريبياً",
-      removeBooking: "إزالة", clearAll: "مسح جميع الحجوزات التجريبية",
-      removedBooking: "أُزيل الحجز التجريبي", clearedBookings: "مُسحت جميع الحجوزات التجريبية",
-      bookingNotFound: "الحجز التجريبي غير موجود", bookingNotFoundText: "ربما أُزيل من هذا المتصفح.",
+      bookingsTitle: "حجوزاتي",
+      bookingsSub: "حجوزاتك محفوظة على هذا الجهاز.",
+      noBookings: "لا توجد حجوزات بعد.", noBookingsCta: "احجز تجربة",
+      removeBooking: "إزالة", clearAll: "مسح جميع الحجوزات",
+      removedBooking: "أُزيل الحجز", clearedBookings: "مُسحت جميع الحجوزات",
+      bookingNotFound: "الحجز غير موجود", bookingNotFoundText: "ربما أُزيل من هذا الجهاز.",
       bookedOn: "أُنشئ في",
-      statusDemo: "تجريبي · ليس حجزاً حقيقياً",
+      statusDemo: "مؤكَّد",
 
       howTitle: "كيف يعمل",
       howSub: "من الاكتشاف إلى لحظة ثقافية لا تُنسى، في أربع خطوات بسيطة.",
       how: [
         ["search", "اكتشف", "تصفّح التجارب الثقافية السعودية حسب المدينة والفئة والسعر والمدة.", "يساعد البحث والتصفية المسافرين على إيجاد الحرف والطعام والجولات التراثية المناسبة لرحلتهم."],
         ["calendar", "اختر", "اختر النشاط والتاريخ والوقت المناسب لخططك.", "تعرض كل تجربة ما ستتعلّمه وما تشمله وحجم المجموعة والمواعيد القادمة."],
-        ["check", "احجز", "أكمل حجزاً محاكى في أقل من دقيقة.", "حدّد عدد المشاركين وراجع الإجمالي وأكّد. لا يتم أي دفع في هذا النموذج."],
+        ["check", "احجز", "أكمل حجزك في أقل من دقيقة.", "حدّد عدد المشاركين وراجع الإجمالي وأكّد."],
         ["heart", "عِش التجربة", "قابل مضيفاً محلياً واستمتع بالثقافة السعودية مباشرة.", "اقضِ ٢–٤ ساعات في تعلّم حرفة أو طبخ طبق أو التجوّل في حي تاريخي."]
       ],
       howTry: "جرّب الرحلة الآن", howForHosts: "للمضيفين",
       howHostSteps: ["أنشئ تجربة", "حدّد المواعيد والأسعار", "استقبل الضيوف", "استلم أرباحك (بعد عمولة ١٥٪)"],
-      howNote: "المدفوعات وتحويلات المضيفين والتحقق ميزات مخطّطة وغير مطبّقة في هذا العرض.",
 
       hostTitle: "شارك حرفتك. احفظ تراثك.",
       hostSub: "يسعى أثر لمساعدة الحِرَفيين والطهاة المنزليين ومعلّمي الثقافة والمرشدين التراثيين المؤهلين على تحويل معرفتهم إلى تجارب قابلة للحجز.",
@@ -309,16 +294,15 @@
       calcPrice: "سعر التجربة للضيف", calcGuests: "عدد الضيوف شهرياً",
       calcGross: "مدفوعات الضيوف", calcFee: "عمولة أثر (١٥٪)", calcNet: "يحصل المضيف على",
       calcNote: "مثال افتراضي فقط، وليس وعداً بالأرباح.",
-      formTitle: "طلب مضيف تجريبي",
-      formSub: "النموذج معبّأ ببيانات خيالية. يُرجى عدم إدخال معلومات شخصية حقيقية.",
+      formTitle: "طلب الانضمام كمضيف",
       fName: "اسم المضيف المعروض", fCity: "المدينة", fCategory: "فئة التجربة", fExpTitle: "عنوان التجربة المقترح", fDesc: "وصف مختصر",
-      fNameVal: "مضيفة تجريبية (أم علي)", fTitleVal: "صباح القهوة النجدية والتمر",
+      fNameVal: "أم علي", fTitleVal: "صباح القهوة النجدية والتمر",
       fDescVal: "جلسة صباحية هادئة يحمّص فيها الضيوف القهوة السعودية ويحضّرونها، ويتذوّقون التمور المحلية ويتعرّفون على آداب ضيافة المجلس.",
-      fSubmit: "إنشاء طلب تجريبي", fReset: "استعادة البيانات النموذجية",
+      fSubmit: "إنشاء الطلب", fReset: "إعادة تعيين",
       fRequired: "يُرجى تعبئة هذا الحقل.",
-      hostSuccess: "تم إنشاء طلب المضيف التجريبي. هذا نموذج أولي؛ لم يتم تقديم أي طلب.",
+      hostSuccess: "تم إنشاء طلبك كمضيف.",
       hostSuccessSub: "هكذا قد تظهر تجربتك على أثر:",
-      hostAgain: "تعديل الطلب التجريبي",
+      hostAgain: "تعديل الطلب",
 
       aboutTitle: "عن أثر",
       aboutSub: "منصة متخصصة للتجارب الثقافية السعودية القصيرة والأصيلة.",
@@ -335,11 +319,7 @@
       planTitle: "افتراضات التخطيط",
       planSub: "أرقام افتراضية من الملخص المالي لأثر. هذه توقعات لمشروع طلابي وليست نتائج فعلية.",
       plan: [["٩٠ ر.س", "متوسط سعر التجربة المقترح"], ["١٥٪", "عمولة المضيف المقترحة"], ["٦٬٠٠٠", "الحجوزات المكتملة المتوقعة في السنة الأولى"], ["٨١٬٠٠٠ ر.س", "إيرادات العمولة المتوقعة في السنة الأولى"], ["٦٦٤", "حجزاً شهرياً لنقطة التعادل التشغيلي"], ["٧٥٬٠٠٠ ر.س", "التمويل المطلوب المقترح"]],
-      statusTitle: "ما الحقيقي في هذا العرض؟",
-      statusReal: "يعمل في هذا النموذج", statusPlanned: "مخطّط وغير مطبّق",
-      realList: ["التصفّح والبحث والتصفية والترتيب", "صفحات تفاصيل التجارب", "حجز محاكى بإجماليات صحيحة", "المفضلة والحجوزات التجريبية محفوظة في متصفحك", "واجهة بالعربية والإنجليزية"],
-      plannedList: ["مدفوعات وحجوزات حقيقية", "التحقق من المضيفين وتسجيلهم", "الحسابات والرسائل والتقييمات", "تجارب مضيفين حقيقية وتصوير فعلي"],
-      aboutCta: "جرّب الحجز التجريبي",
+      aboutCta: "احجز تجربة",
 
       toastLang: "تم التبديل إلى العربية",
       hours: (h) => ({ 1: "ساعة", 2: "ساعتان", 2.5: "ساعتان ونصف", 3: "٣ ساعات", 3.5: "٣ ساعات ونصف", 4: "٤ ساعات" }[h] || `${h} ساعات`)
@@ -357,7 +337,7 @@
       } catch (e) { return fallback; }
     },
     set(key, value) {
-      try { window.localStorage.setItem("athar:" + key, JSON.stringify(value)); } catch (e) { /* storage unavailable: demo still works in memory */ }
+      try { window.localStorage.setItem("athar:" + key, JSON.stringify(value)); } catch (e) { /* storage unavailable: site still works in memory */ }
     }
   };
 
@@ -407,7 +387,7 @@
     const d = new Date(2000, 0, 1, h, m);
     try { return new Intl.DateTimeFormat(locale(), { hour: "numeric", minute: "2-digit", hour12: true }).format(d); } catch (e) { return hhmm; }
   }
-  /** Upcoming demo dates: next matching weekdays starting tomorrow. */
+  /** Upcoming dates: next matching weekdays starting tomorrow. */
   function upcomingDates(exp, count) {
     const out = [];
     const d = new Date();
@@ -526,10 +506,10 @@
             <a class="btn btn-primary btn-lg" href="#/explore">${esc(t("heroExplore"))} ${icon("arrow", "dir-icon")}</a>
             <a class="btn btn-ghost btn-lg" href="#/how">${esc(t("heroHow"))}</a>
           </div>
-          <a class="demo-cta" href="#/book">
-            <span class="demo-cta-icon">${icon("calendar")}</span>
+          <a class="quick-cta" href="#/book">
+            <span class="quick-cta-icon">${icon("calendar")}</span>
             <span><strong>${esc(t("heroDemoTitle"))}</strong><small>${esc(t("heroDemoText"))}</small></span>
-            ${icon("arrow", "dir-icon demo-cta-arrow")}
+            ${icon("arrow", "dir-icon quick-cta-arrow")}
           </a>
           <dl class="hero-stats">
             <div><dt>${esc(t("heroStat1"))}</dt><dd>${esc(t("heroStat1b"))}</dd></div>
@@ -603,6 +583,15 @@
           </div>
           <div class="host-teaser-media">${img(byId("pottery-alula"))}</div>
         </div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container narrow">
+        <aside class="project-note" aria-labelledby="project-note-title">
+          ${icon("info")}
+          <div><h2 id="project-note-title">${esc(t("projectNoteTitle"))}</h2><p>${esc(t("projectNote"))}</p></div>
+        </aside>
       </div>
     </section>`;
   }
@@ -757,7 +746,7 @@
         <div class="detail-main">
           <div class="detail-media">${img(exp, "", true)}${favButton(exp)}</div>
           <div class="detail-head">
-            <div class="chips"><span class="chip">${esc(L(DATA.categories[exp.category]))}</span><span class="chip chip-soft">${esc(t("illustrative"))}</span></div>
+            <div class="chips"><span class="chip">${esc(L(DATA.categories[exp.category]))}</span></div>
             <h1>${esc(L(exp.title))}</h1>
             <p class="detail-loc">${icon("pin")} <span><strong>${esc(L(DATA.cities[exp.city]))}</strong> · ${esc(L(exp.location))}</span></p>
           </div>
@@ -793,10 +782,8 @@
               </div>
             </div>
             <p>${esc(L(exp.host.bio))}</p>
-            <p class="muted small">${esc(t("hostNote"))}</p>
           </section>
 
-          ${disclaimer(t("listingNote"))}
         </div>
 
         <aside class="detail-side">
@@ -809,7 +796,6 @@
             </div>
             <p class="muted small">${icon("clock")} ${esc(exp.times.map(fmtTime).join(" · "))}</p>
             <a class="btn btn-primary btn-block" href="#/book/${exp.id}">${esc(t("bookThis"))}</a>
-            <p class="tiny">${esc(t("demoDisclaimer"))}</p>
           </div>
         </aside>
       </div>
@@ -940,7 +926,6 @@
       html = `<h2>${esc(t("step4Title"))}</h2>
       ${bookingSummaryRows(b, exp)}
       ${disclaimer(t("commissionNote"), "notice-soft")}
-      ${disclaimer(t("demoDisclaimer"), "notice-strong")}
       <div class="booking-actions">
         <button type="button" class="btn btn-ghost" data-go="3">${icon("back", "dir-icon")} ${esc(t("back"))}</button>
         <button type="button" class="btn btn-primary btn-lg" data-action="confirm">${icon("check")} ${esc(t("confirmDemo"))}</button>
@@ -966,7 +951,6 @@
         <div><dt>${esc(t("participants"))}</dt><dd>${esc(t("guestsN")(bk.guests))}</dd></div>
         <div class="summary-total"><dt>${esc(t("total"))}</dt><dd>${esc(fmtSAR(bk.total))}</dd></div>
       </dl>
-      ${disclaimer(t("demoDisclaimer"), "notice-strong")}
       <div class="success-actions">
         <a class="btn btn-primary" href="#/explore">${esc(t("exploreMore"))}</a>
         <a class="btn btn-outline" href="#/booking/${esc(bk.ref)}">${esc(t("viewBooking"))}</a>
@@ -1060,7 +1044,7 @@
               return `<li class="booking-item">
                 <div class="booking-item-media">${img(exp)}</div>
                 <div class="booking-item-body">
-                  <p class="ref-small">${esc(bk.ref)} · <span class="badge">${esc(t("statusDemo"))}</span></p>
+                  <p class="ref-small">${esc(bk.ref)}</p>
                   <h3><a href="#/booking/${esc(bk.ref)}">${esc(L(exp.title))}</a></h3>
                   <p class="muted small">${esc(fmtDate(bk.date))} · ${esc(fmtTime(bk.time))} · ${esc(t("guestsN")(bk.guests))}</p>
                   <p class="booking-item-total">${esc(fmtSAR(bk.total))}</p>
@@ -1071,7 +1055,6 @@
           </ul>
           <div class="center"><button type="button" class="text-link" id="clear-bookings">${esc(t("clearAll"))}</button></div>`
         : `<div class="empty">${icon("calendar")}<h3>${esc(t("noBookings"))}</h3><a class="btn btn-primary" href="#/book">${esc(t("noBookingsCta"))}</a></div>`}
-        ${disclaimer(t("demoDisclaimer"))}
       </div>
     </section>`;
   }
@@ -1117,7 +1100,6 @@
               <div class="summary-total"><dt>${esc(t("total"))}</dt><dd>${esc(fmtSAR(bk.total))}</dd></div>
               <div><dt>${esc(t("bookedOn"))}</dt><dd>${esc(fmtDate(toISO(new Date(bk.createdAt))))}</dd></div>
             </dl>
-            ${disclaimer(t("demoDisclaimer"), "notice-strong")}
             <div class="success-actions">
               <a class="btn btn-primary" href="#/explore">${esc(t("exploreMore"))}</a>
               ${exp ? `<a class="btn btn-outline" href="#/experience/${exp.id}">${esc(t("viewDetails"))}</a>` : ""}
@@ -1159,7 +1141,6 @@
         <ol class="host-flow">
           ${t("howHostSteps").map((s, i) => `<li class="reveal"><span class="journey-num">${i + 1}</span><span>${esc(s)}</span></li>`).join("")}
         </ol>
-        ${disclaimer(t("howNote"))}
       </div>
     </section>`;
   }
@@ -1298,7 +1279,6 @@
       </div>`;
     }
     return `<h2>${esc(t("formTitle"))}</h2>
-      ${disclaimer(t("formSub"), "notice-soft")}
       <form id="host-form-el" novalidate>
         <div class="form-grid">
           <div class="field">
@@ -1419,11 +1399,6 @@
     </section>
     <section class="section">
       <div class="container">
-        ${sectionHead(t("statusTitle"))}
-        <div class="status-grid">
-          <div class="status-card status-real"><h3>${icon("check")} ${esc(t("statusReal"))}</h3><ul>${t("realList").map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-          <div class="status-card status-planned"><h3>${icon("clock")} ${esc(t("statusPlanned"))}</h3><ul>${t("plannedList").map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-        </div>
         <div class="center"><a class="btn btn-primary btn-lg" href="#/book">${esc(t("aboutCta"))} ${icon("arrow", "dir-icon")}</a></div>
       </div>
     </section>`;
@@ -1482,7 +1457,7 @@
     fresh.innerHTML = html;
     if (bind) bind();
 
-    document.title = (title ? title + " · " : "") + (state.lang === "ar" ? "أثر · تجارب ثقافية سعودية (نموذج جامعي)" : "Athar · Saudi Cultural Experiences (University MVP Demo)");
+    document.title = (title ? title + " · " : "") + (state.lang === "ar" ? "أثر · تجارب ثقافية سعودية" : "Athar · Saudi Cultural Experiences");
     setActiveNav(r.name);
     observeReveal();
 
