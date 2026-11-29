@@ -610,7 +610,7 @@ html[dir="rtl"] .field select {
   grid-template-columns: repeat(5, 1fr);
   height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
-  background: rgba(250, 248, 244, 0.96);
+  background: var(--ivory);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--line);
@@ -1075,8 +1075,6 @@ html[lang="ar"] .eyebrow {
     grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
   }
-}
-.card-scroll {
 }
 @media (max-width: 639px) {
   .card-scroll {
